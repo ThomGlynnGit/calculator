@@ -33,6 +33,7 @@ function operate(operator, x, y){
 let numOne = 0
 let numTwo = 0
 let userOperator = ""
+let result = 0
 
 //query selectors for all buttons and display
 const calculator = document.querySelector(".cal")
@@ -46,20 +47,49 @@ const operatorBtns = document.querySelectorAll(".operator")
 
 calculator.addEventListener("click", (event) => {
     //number button delegation
-    if(event.target.className === "num"){
-        display.textContent += event.target.textContent
+    if(event.target.className === "num" &&
+        display.textContent == numOne.toString()
+    ){
+        
+
+        console.log(`numOne: ${numOne}`)
+        console.log(`numTwo: ${numTwo}`)
+        display.textContent = event.target.textContent
     //operator button delegation
-    } else if (event.target.className === "operator" 
-        && display.textContent !== "" 
-        && numOne === 0
+    //case if only one number inputted
+    } else if(event.target.className ==="num"){
+        display.textContent += event.target.textContent  
+    } else if (event.target.className === "operator" && 
+        display.textContent !== "" && numOne === 0
     ){
         userOperator = event.target.textContent
-        console.log(userOperator)
         numOne = parseFloat(display.textContent)
+        console.log(`numOne: ${numOne}`)
+        console.log(`operator: ${userOperator}`)
         display.textContent = ""
         decimalBtn.disabled = false
+    //Do nothing if operator pressed and no new number inputted
+    }else if (event.target.className === "operator" &&
+        display.textContent !== "" && 
+        numOne > 0 &&
+        numTwo > 0 
+    ){
+        
+    }
+    //perform second operation if operator clicked
+    else if (event.target.className === "operator" &&
+        display.textContent !== "" && numOne > 0
+    ){
+        numTwo = parseFloat(display.textContent)
+        
+        
+        console.log(`operator: ${userOperator}`)
+        display.textContent = `${operate(userOperator, numOne, numTwo).toString()}`
+        userOperator = event.target.textContent
+        numOne = parseFloat(display.textContent)
+        console.log(`operator: ${userOperator}`)
     //decimal button delegation
-    } else if (event.target.id === "decimal" 
+    }  else if (event.target.id === "decimal" 
         && display.textContent !== ""
     ){
         display.textContent += event.target.textContent
@@ -75,7 +105,6 @@ calculator.addEventListener("click", (event) => {
     //equal button delegation
     } else if (event.target.id === "equal"){
         numTwo = parseFloat(display.textContent)
-        console.log(numOne, numTwo, userOperator)
         display.textContent = `${operate(userOperator, numOne, numTwo).toString()}`
     }
 })
