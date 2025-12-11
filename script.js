@@ -21,12 +21,13 @@ function operate(operator, x, y){
             return add(x, y)
         case "-":
             return subtract(x, y)
-        case "*":
+        case "X":
             return multiply(x, y)
-        case "/":
+        case "÷":
             return divide(x, y)
     }
 }
+
 
 //variables for storing user inputs
 let numOne = 0
@@ -34,7 +35,7 @@ let numTwo = 0
 let userOperator = ""
 
 //query selectors for all buttons and display
-const calculator = document.querySelector(".calculator")
+const calculator = document.querySelector(".cal")
 const display = document.querySelector(".cal-display")
 const backspaceBtn = document.querySelector("#backspace")
 const clearBtn = document.querySelector("#clear")
@@ -42,6 +43,15 @@ const equalBtn = document.querySelector(".equal")
 const decimalBtn = document.querySelector(".decimal")
 const numBtns = document.querySelectorAll(".num")
 const operatorBtns = document.querySelectorAll(".operator")
+
+calculator.addEventListener("click", (event) => {
+    if(event.target.className === "num"){
+        display.textContent += event.target.textContent
+    } else if (event.target.className === "operator"){
+        userOperator = event.target.textConent
+        
+    }
+})
 
 
 
