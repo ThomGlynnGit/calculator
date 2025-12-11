@@ -39,25 +39,44 @@ const calculator = document.querySelector(".cal")
 const display = document.querySelector(".cal-display")
 const backspaceBtn = document.querySelector("#backspace")
 const clearBtn = document.querySelector("#clear")
-const equalBtn = document.querySelector(".equal")
+const equalBtn = document.querySelector("#equal")
 const decimalBtn = document.querySelector("#decimal")
 const numBtns = document.querySelectorAll(".num")
 const operatorBtns = document.querySelectorAll(".operator")
 
 calculator.addEventListener("click", (event) => {
+    //number button delegation
     if(event.target.className === "num"){
         display.textContent += event.target.textContent
-    } else if (event.target.className === "operator"){
-        userOperator = event.target.textConent
+    //operator button delegation
+    } else if (event.target.className === "operator" 
+        && display.textContent !== "" 
+        && numOne === 0
+    ){
+        userOperator = event.target.textContent
+        console.log(userOperator)
         numOne = parseFloat(display.textContent)
         display.textContent = ""
         decimalBtn.disabled = false
+    //decimal button delegation
     } else if (event.target.id === "decimal" 
-        && display.textContent !== ""){
+        && display.textContent !== ""
+    ){
         display.textContent += event.target.textContent
         decimalBtn.disabled = true
+    //backspace button delegation
     } else if (event.target.id === "backspace") {
         display.textContent = display.textContent.substring(0, display.textContent.length -1)
+    //clear button delegation
+    } else if (event.target.id === "clear") {
+        display.textContent = ""
+        numOne = 0
+        numTwo = 0
+    //equal button delegation
+    } else if (event.target.id === "equal"){
+        numTwo = parseFloat(display.textContent)
+        console.log(numOne, numTwo, userOperator)
+        display.textContent = `${operate(userOperator, numOne, numTwo).toString()}`
     }
 })
 
