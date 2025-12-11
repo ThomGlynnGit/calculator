@@ -47,18 +47,26 @@ const operatorBtns = document.querySelectorAll(".operator")
 
 calculator.addEventListener("click", (event) => {
     //number button delegation
-    if(event.target.className === "num" &&
+    if (event.target.className === "num" &&
+        display.textContent == result.toString()
+    ){
+        numOne = 0
+        numTwo = 0
+        userOperator = ""
+        result = 0
+        display.textContent = event.target.textContent
+    
+    } else if(event.target.className === "num" &&
         display.textContent == numOne.toString()
     ){
-        
-
         console.log(`numOne: ${numOne}`)
         console.log(`numTwo: ${numTwo}`)
         display.textContent = event.target.textContent
-    //operator button delegation
-    //case if only one number inputted
+    
     } else if(event.target.className ==="num"){
         display.textContent += event.target.textContent  
+    //operator button delegation
+    //case if only one number inputted
     } else if (event.target.className === "operator" && 
         display.textContent !== "" && numOne === 0
     ){
@@ -106,6 +114,7 @@ calculator.addEventListener("click", (event) => {
     } else if (event.target.id === "equal"){
         numTwo = parseFloat(display.textContent)
         display.textContent = `${operate(userOperator, numOne, numTwo).toString()}`
+        result = operate(userOperator, numOne, numTwo)
     }
 })
 
