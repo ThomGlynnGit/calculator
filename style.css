@@ -1,0 +1,31 @@
+body {
+    box-sizing: border-box;
+}
+
+.cal {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 490px;
+    width: 320px;
+    align-items: flex-end;
+    padding: 20px
+
+}
+
+.cal button {
+    height: 70px;
+    width: 70px;
+}
+
+.cal-display {
+    height: 70px;
+    width: 80%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.row-a {
+    align-self: flex-end;
+}
