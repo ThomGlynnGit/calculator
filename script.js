@@ -40,7 +40,7 @@ const display = document.querySelector(".cal-display")
 const backspaceBtn = document.querySelector("#backspace")
 const clearBtn = document.querySelector("#clear")
 const equalBtn = document.querySelector(".equal")
-const decimalBtn = document.querySelector(".decimal")
+const decimalBtn = document.querySelector("#decimal")
 const numBtns = document.querySelectorAll(".num")
 const operatorBtns = document.querySelectorAll(".operator")
 
@@ -51,7 +51,11 @@ calculator.addEventListener("click", (event) => {
         userOperator = event.target.textConent
         numOne = parseFloat(display.textContent)
         display.textContent = ""
-        console.log(numOne + 3)
+        decimalBtn.disabled = false
+    } else if (event.target.id === "decimal" 
+        && display.textContent !== ""){
+        display.textContent += event.target.textContent
+        decimalBtn.disabled = true
     }
 })
 
