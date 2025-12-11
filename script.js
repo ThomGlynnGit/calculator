@@ -82,6 +82,10 @@ calculator.addEventListener("click", (event) => {
         numOne > 0 &&
         numTwo > 0 
     ){
+        numOne = parseFloat(display.textContent)
+        
+        display.textContent = ""
+        userOperator = event.target.textContent
         
     }
     //perform second operation if operator clicked
