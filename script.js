@@ -64,7 +64,8 @@ calculator.addEventListener("click", (event) => {
         display.textContent = event.target.textContent
     
     } else if(event.target.className ==="num"){
-        display.textContent += event.target.textContent  
+        display.textContent += event.target.textContent 
+
     //operator button delegation
     //case if only one number inputted
     } else if (event.target.className === "operator" && 
@@ -76,7 +77,8 @@ calculator.addEventListener("click", (event) => {
         console.log(`operator: ${userOperator}`)
         display.textContent = ""
         decimalBtn.disabled = false
-    //Do nothing if operator pressed and no new number inputted
+
+    //If result has been calculated, perform another operation
     }else if (event.target.className === "operator" &&
         display.textContent !== "" && 
         numOne > 0 &&
@@ -100,26 +102,33 @@ calculator.addEventListener("click", (event) => {
         userOperator = event.target.textContent
         numOne = parseFloat(display.textContent)
         console.log(`operator: ${userOperator}`)
+
     //decimal button delegation
     }  else if (event.target.id === "decimal" 
         && display.textContent !== ""
     ){
         display.textContent += event.target.textContent
         decimalBtn.disabled = true
+
     //backspace button delegation
     } else if (event.target.id === "backspace") {
         display.textContent = display.textContent.substring(0, display.textContent.length -1)
+        if (!display.textContent.includes(".")){
+            decimalBtn.disabled = false
+        }
     //clear button delegation
     } else if (event.target.id === "clear") {
         display.textContent = ""
         numOne = 0
         numTwo = 0
+        decimalBtn.disabled = false
+    
     //equal button delegation
     } else if (event.target.id === "equal"){
         numTwo = parseFloat(display.textContent)
         display.textContent = `${operate(userOperator, numOne, numTwo).toString()}`
         result = operate(userOperator, numOne, numTwo)
-    }
+    } 
 })
 
 
