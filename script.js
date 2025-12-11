@@ -27,4 +27,7 @@ function operate(operator, x, y){
     }
 }
 
-console.log(operate("-", 28, 20))
+let numOne = 0
+let numTwo = 0
+let userOperator = ""
+ 
