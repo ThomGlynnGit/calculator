@@ -56,6 +56,8 @@ calculator.addEventListener("click", (event) => {
         && display.textContent !== ""){
         display.textContent += event.target.textContent
         decimalBtn.disabled = true
+    } else if (event.target.id === "backspace") {
+        display.textContent = display.textContent.substring(0, display.textContent.length -1)
     }
 })
 
