@@ -49,7 +49,9 @@ calculator.addEventListener("click", (event) => {
         display.textContent += event.target.textContent
     } else if (event.target.className === "operator"){
         userOperator = event.target.textConent
-        
+        numOne = parseFloat(display.textContent)
+        display.textContent = ""
+        console.log(numOne + 3)
     }
 })
 
